@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Flywheel Stops at the Front Door — Ramp Activation & Expansion</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ramp-olive: #C8D751;
+    --ramp-olive-dim: #a8b844;
+    --ramp-dark: #1a1a1a;
+    --ramp-card: #232323;
+    --ramp-card-hover: #2a2a2a;
+    --ramp-border: #333;
+    --ramp-text: #f0f0f0;
+    --ramp-text-dim: #c0c0c0;
+    --ramp-text-muted: #8a8a8a;
+    --ramp-white: #f5f5f0;
+    --ramp-red: #e85d4a;
+    --ramp-green: #4ade80;
+    --ramp-blue: #60a5fa;
+    --ramp-orange: #f59e0b;
+    --font-body: 'DM Sans', -apple-system, sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--ramp-dark);
+    color: var(--ramp-text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header */
+  .header {
+    padding: 24px 32px;
+    border-bottom: 1px solid var(--ramp-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    background: rgba(26,26,26,0.95);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .ramp-logo {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ramp-olive);
+    letter-spacing: -0.5px;
+  }
+
+  .header-divider {
+    width: 1px;
+    height: 20px;
+    background: var(--ramp-border);
+  }
+
+  .header-label {
+    font-size: 13px;
+    color: var(--ramp-text-dim);
+    font-weight: 400;
+  }
+
+  .header-right {
+    font-size: 12px;
+    color: var(--ramp-text-muted);
+    font-family: var(--font-mono);
+  }
+
+  /* Hero */
+  .hero {
+    padding: 64px 32px 48px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .hero-eyebrow {
+    font-size: 12px;
+    font-family: var(--font-mono);
+    color: var(--ramp-olive);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    color: var(--ramp-white);
+    margin-bottom: 20px;
+  }
+
+  .hero h1 span {
+    color: var(--ramp-olive);
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: var(--ramp-text-dim);
+    max-width: 620px;
+    line-height: 1.65;
+  }
+
+  /* Tabs */
+  .tabs-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--ramp-border);
+    margin-bottom: 40px;
+  }
+
+  .tab {
+    padding: 14px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ramp-text-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: var(--font-body);
+  }
+
+  .tab:hover {
+    color: var(--ramp-text-dim);
+  }
+
+  .tab.active {
+    color: var(--ramp-olive);
+    border-bottom-color: var(--ramp-olive);
+  }
+
+  .tab-number {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    margin-right: 6px;
+    opacity: 0.5;
+  }
+
+  /* Content */
+  .content {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 32px 80px;
+  }
+
+  .section {
+    margin-bottom: 48px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--ramp-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+  }
+
+  .section h2 {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ramp-white);
+    margin-bottom: 16px;
+    letter-spacing: -0.3px;
+  }
+
+  .section p {
+    font-size: 15px;
+    color: var(--ramp-text-dim);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .section p strong {
+    color: var(--ramp-text);
+    font-weight: 600;
+  }
+
+  .highlight {
+    color: var(--ramp-olive);
+    font-weight: 600;
+  }
+
+  /* Evidence Card */
+  .evidence-card {
+    background: var(--ramp-card);
+    border: 1px solid var(--ramp-border);
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+
+  .evidence-card .evidence-label {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--ramp-olive);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+
+  .evidence-card .evidence-text {
+    font-size: 15px;
+    color: var(--ramp-text);
+    line-height: 1.65;
+  }
+
+  .evidence-card .evidence-source {
+    font-size: 12px;
+    color: var(--ramp-text-muted);
+    margin-top: 10px;
+    font-family: var(--font-mono);
+  }
+
+  /* Stat Grid */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .stat-card {
+    background: var(--ramp-card);
+    border: 1px solid var(--ramp-border);
+    border-radius: 8px;
+    padding: 24px;
+  }
+
+  .stat-card .stat-value {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--ramp-white);
+    letter-spacing: -1px;
+    margin-bottom: 4px;
+  }
+
+  .stat-card .stat-value.red { color: var(--ramp-red); }
+  .stat-card .stat-value.green { color: var(--ramp-green); }
+  .stat-card .stat-value.olive { color: var(--ramp-olive); }
+
+  .stat-card .stat-label {
+    font-size: 13px;
+    color: var(--ramp-text-dim);
+    line-height: 1.4;
+  }
+
+  /* Trajectory */
+  .trajectory {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin: 32px 0;
+    border: 1px solid var(--ramp-border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .trajectory-item {
+    flex: 1;
+    padding: 24px 20px;
+    text-align: center;
+    border-right: 1px solid var(--ramp-border);
+  }
+
+  .trajectory-item:last-child {
+    border-right: none;
+  }
+
+  .trajectory-item .traj-year {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--ramp-text-muted);
+    margin-bottom: 8px;
+  }
+
+  .trajectory-item .traj-value {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .trajectory-item .traj-label {
+    font-size: 12px;
+    color: var(--ramp-text-dim);
+    line-height: 1.4;
+  }
+
+  .trajectory-item .traj-products {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--ramp-text-muted);
+    margin-top: 8px;
+  }
+
+  /* Tour Steps */
+  .tour-breakdown {
+    margin: 24px 0;
+  }
+
+  .tour-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(51,51,51,0.5);
+  }
+
+  .tour-step:last-child {
+    border-bottom: none;
+  }
+
+  .tour-step .step-num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ramp-text-muted);
+    min-width: 32px;
+    padding-top: 2px;
+  }
+
+  .tour-step .step-name {
+    font-size: 14px;
+    color: var(--ramp-text);
+    font-weight: 500;
+    flex: 1;
+  }
+
+  .tour-step .step-tag {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    padding: 3px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .tag-covered { background: rgba(200,215,81,0.15); color: var(--ramp-olive); }
+  .tag-missing { background: rgba(232,93,74,0.15); color: var(--ramp-red); }
+
+  /* SMS Mock */
+  .sms-mock {
+    background: var(--ramp-card);
+    border: 1px solid var(--ramp-border);
+    border-radius: 16px;
+    padding: 24px;
+    margin: 24px 0;
+    max-width: 420px;
+  }
+
+  .sms-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--ramp-border);
+  }
+
+  .sms-avatar {
+    width: 32px;
+    height: 32px;
+    background: var(--ramp-olive);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ramp-dark);
+  }
+
+  .sms-sender {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ramp-text);
+  }
+
+  .sms-time {
+    font-size: 11px;
+    color: var(--ramp-text-muted);
+    margin-left: auto;
+    font-family: var(--font-mono);
+  }
+
+  .sms-body {
+    font-size: 14px;
+    color: var(--ramp-text);
+    line-height: 1.65;
+    margin-bottom: 16px;
+  }
+
+  .sms-cta {
+    display: inline-block;
+    background: var(--ramp-olive);
+    color: var(--ramp-dark);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+  }
+
+  /* Timeline */
+  .timeline {
+    margin: 32px 0;
+  }
+
+  .timeline-item {
+    display: flex;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(51,51,51,0.5);
+  }
+
+  .timeline-item:last-child {
+    border-bottom: none;
+  }
+
+  .timeline-weeks {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ramp-olive);
+    min-width: 72px;
+    padding-top: 2px;
+  }
+
+  .timeline-content h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ramp-text);
+    margin-bottom: 4px;
+  }
+
+  .timeline-content p {
+    font-size: 13px;
+    color: var(--ramp-text-dim);
+    line-height: 1.5;
+    margin-bottom: 0;
+  }
+
+  /* Metric Row */
+  .metric-row {
+    display: flex;
+    gap: 16px;
+    margin: 24px 0;
+  }
+
+  .metric-box {
+    flex: 1;
+    background: var(--ramp-card);
+    border: 1px solid var(--ramp-border);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .metric-box .metric-label {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--ramp-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  .metric-box .metric-value {
+    font-size: 15px;
+    color: var(--ramp-text);
+    font-weight: 500;
+  }
+
+  /* Callout */
+  .callout {
+    background: rgba(200,215,81,0.08);
+    border-left: 3px solid var(--ramp-olive);
+    padding: 20px 24px;
+    margin: 24px 0;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .callout p {
+    font-size: 15px;
+    color: var(--ramp-text);
+    line-height: 1.65;
+    margin-bottom: 0;
+    font-style: italic;
+  }
+
+  /* Footer */
+  .footer {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 32px;
+    border-top: 1px solid var(--ramp-border);
+    text-align: center;
+  }
+
+  .footer-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ramp-text);
+    margin-bottom: 4px;
+  }
+
+  .footer-detail {
+    font-size: 12px;
+    color: var(--ramp-text-muted);
+    font-family: var(--font-mono);
+    line-height: 1.6;
+  }
+
+  .footer-link {
+    color: var(--ramp-olive);
+    text-decoration: none;
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: var(--ramp-border);
+    margin: 40px 0;
+  }
+
+  /* Hidden tabs */
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* Next Page CTA */
+  .next-page {
+    margin-top: 48px;
+    padding: 32px;
+    background: var(--ramp-card);
+    border: 1px solid var(--ramp-border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .next-page:hover {
+    border-color: var(--ramp-olive);
+    background: var(--ramp-card-hover);
+  }
+
+  .next-page-text {
+    flex: 1;
+  }
+
+  .next-page-label {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--ramp-olive);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+  }
+
+  .next-page-hook {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ramp-white);
+    letter-spacing: -0.3px;
+    line-height: 1.35;
+  }
+
+  .next-page-arrow {
+    font-size: 28px;
+    color: var(--ramp-olive);
+    margin-left: 24px;
+    transition: transform 0.2s;
+  }
+
+  .next-page:hover .next-page-arrow {
+    transform: translateX(4px);
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 28px; }
+    .stat-grid { grid-template-columns: 1fr; }
+    .trajectory { flex-direction: column; }
+    .trajectory-item { border-right: none; border-bottom: 1px solid var(--ramp-border); }
+    .metric-row { flex-direction: column; }
+    .tab { padding: 12px 14px; font-size: 13px; }
+    .hero, .content, .tabs-container { padding-left: 20px; padding-right: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-left">
+    <div class="ramp-logo">ramp ↗</div>
+    <div class="header-divider"></div>
+    <div class="header-label">Activation & Expansion · Product Insight</div>
+  </div>
+  <div class="header-right">Sidharth Sundaram</div>
+</header>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-eyebrow">Product Finding</div>
+  <h1>The Flywheel Stops <span>at the Front Door</span></h1>
+  <p class="hero-sub">Ramp's data intelligence compounds across every product — receipt matching, price benchmarking, fraud detection — except the one place it would matter most: getting customers to their second product.</p>
+</div>
+
+<!-- Tabs -->
+<div class="tabs-container">
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab(0)"><span class="tab-number">01</span>The Diagnosis</button>
+    <button class="tab" onclick="switchTab(1)"><span class="tab-number">02</span>The Experiment</button>
+    <button class="tab" onclick="switchTab(2)"><span class="tab-number">03</span>The System</button>
+  </div>
+</div>
+
+<!-- Tab Content -->
+<div class="content">
+
+  <!-- TAB 1: THE DIAGNOSIS -->
+  <div class="tab-content active" id="tab-0">
+
+    <div class="section">
+      <div class="section-label">The Tension</div>
+      <h2>Multi-product adoption is getting worse as the platform gets bigger</h2>
+      <p>In early 2021, Ramp had two products (Cards + Expenses) and ~5,000 customers. Per Contrary Research citing Ramp data, <strong>more than 90% adopted both.</strong> By March 2025, with six product lines and 30,000 customers, Ramp reported "nearly half" used more than one product. Today, with 8+ products and 50,000+ customers, that ratio hasn't meaningfully changed. The platform got broader. The activation experience didn't.</p>
+    </div>
+
+    <div class="trajectory">
+      <div class="trajectory-item">
+        <div class="traj-year">Early 2021</div>
+        <div class="traj-value" style="color: var(--ramp-green);">90%+</div>
+        <div class="traj-label">multi-product adoption</div>
+        <div class="traj-products">2 products · ~5K customers</div>
+      </div>
+      <div class="trajectory-item">
+        <div class="traj-year">Mar 2025</div>
+        <div class="traj-value" style="color: var(--ramp-orange);">~50%</div>
+        <div class="traj-label">"nearly half" per Ramp</div>
+        <div class="traj-products">6 products · 30K customers</div>
+      </div>
+      <div class="trajectory-item">
+        <div class="traj-year">Late 2025</div>
+        <div class="traj-value" style="color: var(--ramp-red);">~50%</div>
+        <div class="traj-label">multi-product adoption</div>
+        <div class="traj-products">8+ products · 50K customers</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">The Counterintuitive Claim</div>
+      <h2>The product tour trains customers to think small</h2>
+      <p>The obvious diagnosis is that customers don't know about Ramp's other products. The sharper claim is that <strong>Ramp's activation experience is actively teaching customers to think of Ramp as a card company.</strong></p>
+      <p>I walked through Ramp's entire interactive product demo — the first experience a prospect gets. Here's what the 7-step tour covers versus what it ignores:</p>
+    </div>
+
+    <div class="tour-breakdown">
+      <div class="tour-step">
+        <div class="step-num">01</div>
+        <div class="step-name">Reporting dashboard</div>
+        <span class="step-tag tag-covered">In tour</span>
+      </div>
+      <div class="tour-step">
+        <div class="step-num">02</div>
+        <div class="step-name">Cards overview</div>
+        <span class="step-tag tag-covered">In tour</span>
+      </div>
+      <div class="tour-step">
+        <div class="step-num">03</div>
+        <div class="step-name">Card issuance controls</div>
+        <span class="step-tag tag-covered">In tour</span>
+      </div>
+      <div class="tour-step">
+        <div class="step-num">04</div>
+        <div class="step-name">Reimbursements</div>
+        <span class="step-tag tag-covered">In tour</span>
+      </div>
+      <div class="tour-step">
+        <div class="step-num">05</div>
+        <div class="step-name">Bill Pay</div>
+        <span class="step-tag tag-covered">In tour</span>
+      </div>
+      <div class="tour-step">
+        <div class="step-num">06</div>
+        <div class="step-name">Accounting</div>
+        <span class="step-tag tag-covered">In tour</span>
+      </div>
+      <div class="tour-step">
+        <div class="step-num">07</div>
+        <div class="step-name">Rewards / Cashback</div>
+        <span class="step-tag tag-covered">In tour</span>
+      </div>
+      <div class="tour-step">
+        <div class="step-num">—</div>
+        <div class="step-name">Procurement</div>
+        <span class="step-tag tag-missing">Missing</span>
+      </div>
+      <div class="tour-step">
+        <div class="step-num">—</div>
+        <div class="step-name">Travel</div>
+        <span class="step-tag tag-missing">Missing</span>
+      </div>
+      <div class="tour-step">
+        <div class="step-num">—</div>
+        <div class="step-name">Treasury</div>
+        <span class="step-tag tag-missing">Missing</span>
+      </div>
+      <div class="tour-step">
+        <div class="step-num">—</div>
+        <div class="step-name">Spend Programs</div>
+        <span class="step-tag tag-missing">Missing</span>
+      </div>
+      <div class="tour-step">
+        <div class="step-num">—</div>
+        <div class="step-name">Vendor Management</div>
+        <span class="step-tag tag-missing">Missing</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <p>The deeper "Continue Tour" goes further: 9 steps on issuing a virtual card, 11 steps on configuring an expense approval workflow. <strong>20 steps teaching button mechanics. Zero steps connecting one product to another.</strong></p>
+      <p>A prospect who completes this tour has been trained to think of Ramp as "cards + expenses + cashback." That mental model is exactly what prevents them from ever exploring Bill Pay, Procurement, or Travel. In a company that ships 500+ features a year, <strong>the activation experience is the oldest code in the building.</strong></p>
+    </div>
+
+    <div class="callout">
+      <p>"Ramp's biggest expansion competitor isn't Brex. It's Ramp's own first impression."</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-label">Supporting Evidence</div>
+      <h2>Three sources confirm the pattern</h2>
+    </div>
+
+    <div class="evidence-card">
+      <div class="evidence-label">Customer Review — Capterra</div>
+      <div class="evidence-text">"We signed up with Ramp just to provide credit cards for a few young employees, but will likely adopt Ramp as our expense management platform for the whole company."</div>
+      <div class="evidence-source">— Verified reviewer, signed up for cards, discovered platform later</div>
+    </div>
+
+    <div class="evidence-card">
+      <div class="evidence-label">Competitive Contrast — Brex</div>
+      <div class="evidence-text">Brex's onboarding prompts users to "select which Brex products you would like to apply for" and surfaces cross-product expansion in settings ("enable additional products like travel"). It's not sophisticated — but it at least acknowledges product expansion as a user journey. Ramp's demo doesn't.</div>
+      <div class="evidence-source">— Brex Implementation Guide, "Essentials: Quick start and tour"</div>
+    </div>
+
+    <div class="evidence-card">
+      <div class="evidence-label">Ramp's Own Data</div>
+      <div class="evidence-text">In early 2021 with 2 products, 90%+ of customers adopted both (per Contrary Research citing Ramp data). By March 2025 with 6 products, Ramp reported "nearly half" of customers used more than one. The platform tripled its product surface area; the cross-adoption rate roughly halved.</div>
+      <div class="evidence-source">— Contrary Research: Ramp Business Breakdown; GIC Newsroom: Ramp Series D announcement, Mar 2025</div>
+    </div>
+
+    <div class="next-page" onclick="switchTab(1)">
+      <div class="next-page-text">
+        <div class="next-page-label">Next: The Experiment</div>
+        <div class="next-page-hook">What a single intern could ship this summer to prove it</div>
+      </div>
+      <div class="next-page-arrow">→</div>
+    </div>
+
+  </div>
+
+  <!-- TAB 2: THE EXPERIMENT -->
+  <div class="tab-content" id="tab-1">
+
+    <div class="section">
+      <div class="section-label">The Proposal</div>
+      <h2>Spend-Signal Expansion Triggers</h2>
+      <p>Instead of fixing the product tour (a marketing project), build a system that uses <strong>real spending data from real customers</strong> to identify the single highest-value next product — and deliver a dollar-quantified expansion prompt through channels they already use.</p>
+      <p>Ramp already texts users after every transaction to collect receipts. Those pipes are backward-looking: "you just spent $X, upload your receipt." This experiment points them forward: <strong>"your spending patterns suggest you're leaving $Y on the table."</strong></p>
+    </div>
+
+    <div class="section">
+      <div class="section-label">How It Fires</div>
+      <h2>Two example triggers from real spending patterns</h2>
+    </div>
+
+    <div class="sms-mock">
+      <div class="sms-header">
+        <div class="sms-avatar">R</div>
+        <div class="sms-sender">Ramp</div>
+        <div class="sms-time">Day 32</div>
+      </div>
+      <div class="sms-body">Your team processed $12K in recurring vendor payments on card last month (Slack, AWS, Figma). 73% of companies your size moved these to Bill Pay and cut processing time by 6 hrs/month. Want to see how?</div>
+      <a class="sms-cta" href="#">Try Bill Pay →</a>
+    </div>
+
+    <div class="sms-mock">
+      <div class="sms-header">
+        <div class="sms-avatar">R</div>
+        <div class="sms-sender">Ramp</div>
+        <div class="sms-time">Day 45</div>
+      </div>
+      <div class="sms-body">Your team filed 34 travel reimbursements last month ($18.4K). With Ramp Travel, those receipts auto-match and your policies enforce at booking — not after. Customers in your cohort saved 12 hrs/month.</div>
+      <a class="sms-cta" href="#">Explore Ramp Travel →</a>
+    </div>
+
+    <div class="section">
+      <p><strong>What makes this different from a product recommendation engine:</strong> the triggers aren't generic upsells. They're computed from the customer's own spending data, benchmarked against similar companies on the platform, and delivered with a specific dollar/time savings estimate. The intelligence already exists inside Ramp — it's just never been pointed at expansion.</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-label">12-Week Timeline</div>
+      <h2>Scoped for one intern, one summer</h2>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-weeks">Wk 1–3</div>
+        <div class="timeline-content">
+          <h4>Pattern Discovery</h4>
+          <p>Query Snowflake for card-only customers. Identify the 3–4 spending patterns that most reliably predict second-product adoption. Ramp's internal analyst agent (demoed by Jeff Charles, CPO) makes this queryable in natural language.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-weeks">Wk 4–6</div>
+        <div class="timeline-content">
+          <h4>Trigger Logic & Messaging</h4>
+          <p>Build the matching rules: if spending pattern X → recommend product Y with savings estimate Z. Design messaging variants. Wire into existing SMS/Slack notification infrastructure using Inspect.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-weeks">Wk 7–10</div>
+        <div class="timeline-content">
+          <h4>A/B Test</h4>
+          <p>Treatment: card-only customers get spend-signal expansion triggers. Control: current experience (no proactive expansion). Primary metric: second-product adoption rate within 60 days.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-weeks">Wk 11–12</div>
+        <div class="timeline-content">
+          <h4>Analyze & Propose</h4>
+          <p>Document results. Propose the system-level version: automated expansion intelligence running continuously, feeding both product-led and sales-led motions.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-label">Success Metrics</div>
+      <h2>How we'd know it worked</h2>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric-box">
+        <div class="metric-label">Primary</div>
+        <div class="metric-value">2nd product adoption within 60 days</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-label">Secondary</div>
+        <div class="metric-value">Trigger → click-through rate on expansion prompts</div>
+      </div>
+    </div>
+    <div class="metric-row">
+      <div class="metric-box">
+        <div class="metric-label">Guardrail</div>
+        <div class="metric-value">NPS / satisfaction doesn't decline from notification fatigue</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-label">Leading Indicator</div>
+        <div class="metric-value">Time from card activation to first non-card product interaction</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-label">If the Triggers Work</div>
+      <h2>The next experiment is more counterintuitive: show less, convert more</h2>
+      <p>The spend-signal triggers prove the concept — that Ramp's data can drive expansion. But there's a sharper version of this thesis: <strong>what if the activation experience showed fewer products, not more?</strong></p>
+      <p>Right now, the sidebar shows every product line from day one. A card-only customer sees Procurement, Travel, Treasury — products they haven't adopted and may not need yet. That creates cognitive overload, not curiosity. Jeff Charles has said Ramp tracks time-in-product and tries to reduce it. The same logic applies to activation: less surface area, more relevance, faster time-to-value.</p>
+      <p>The follow-on experiment: use Ramp's feature flagging to show a <strong>reduced sidebar</strong> to a treatment group of new customers — only the products their spending signals suggest they need next. Test whether showing 3 relevant products drives higher second-product adoption than showing 8+ products at once. The hypothesis is that restriction creates focus, and focus creates expansion.</p>
+    </div>
+
+    <div class="next-page" onclick="switchTab(2)">
+      <div class="next-page-text">
+        <div class="next-page-label">Next: The System</div>
+        <div class="next-page-hook">Why this maps to Ramp's $32B thesis — and to every line in the JD</div>
+      </div>
+      <div class="next-page-arrow">→</div>
+    </div>
+
+  </div>
+
+  <!-- TAB 3: THE SYSTEM -->
+  <div class="tab-content" id="tab-2">
+
+    <div class="section">
+      <div class="section-label">Beyond the Experiment</div>
+      <h2>What this becomes at scale</h2>
+      <p>The A/B test is the smallest proof of a larger architectural claim: <strong>Ramp's cross-company spending intelligence — the asset that makes it worth $32B — should be the engine of expansion, not just the engine of daily operations.</strong></p>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-value olive">50K+</div>
+        <div class="stat-label">companies generating spending signals every day</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value olive">$100B+</div>
+        <div class="stat-label">in annual purchase volume flowing through the platform</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <p>Every transaction tells Ramp what a company needs. A card-only customer making recurring SaaS payments is a Bill Pay candidate. Heavy T&E reimbursements signal Travel readiness. Rising vendor count suggests Procurement value. These patterns are already in Snowflake. They're just not being used to help customers discover the right next product at the right time.</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-label">Sales Tooling Layer</div>
+      <h2>The same signals that trigger product-led prompts also power sales-led expansion</h2>
+      <p>The JD calls out "build tooling for our Sales org to maximize efficiency." The spend-signal system has a direct sales application: instead of account managers guessing which customers are ready to expand, the system surfaces <strong>expansion-ready accounts ranked by predicted value</strong> with specific talk tracks.</p>
+      <p>"Customer X's $47K/month in vendor payments on card suggests Bill Pay would save them 18 hrs/month. Here's the outreach template." This turns expansion from instinct-driven to data-driven — the same shift Ramp's Voice of Customer agent made for product discovery.</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-label">Why This Maps to the Role</div>
+      <h2>Direct alignment with every JD line item</h2>
+    </div>
+
+    <div class="tour-breakdown">
+      <div class="tour-step">
+        <div class="step-num">→</div>
+        <div class="step-name">"Own Activation and Expansion product roadmap"</div>
+        <span class="step-tag tag-covered">Core scope</span>
+      </div>
+      <div class="tour-step">
+        <div class="step-num">→</div>
+        <div class="step-name">"Build tooling for Sales org to maximize efficiency"</div>
+        <span class="step-tag tag-covered">Sales layer</span>
+      </div>
+      <div class="tour-step">
+        <div class="step-num">→</div>
+        <div class="step-name">"Leverage data to build high-impact growth systems"</div>
+        <span class="step-tag tag-covered">Spend signals</span>
+      </div>
+      <div class="tour-step">
+        <div class="step-num">→</div>
+        <div class="step-name">"Define and establish metrics for product success"</div>
+        <span class="step-tag tag-covered">A/B framework</span>
+      </div>
+      <div class="tour-step">
+        <div class="step-num">→</div>
+        <div class="step-name">"Prototype rapidly using tools like Cursor"</div>
+        <span class="step-tag tag-covered">Inspect/Cursor</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-label">The Bet</div>
+      <h2>Why they haven't done this yet — and why now</h2>
+      <p>Ramp's team structure gives small squads ownership of individual products. That's why each product is excellent, and why intelligence compounds <em>within</em> products (price benchmarking in Procurement, receipt matching in Expenses). But activation and expansion sit <em>across</em> products — which is exactly why this role was created.</p>
+      <p>Jeff Charles said Ramp plans 3 months out because "within 3 months, you can do what you can do in 3 years now." An intern shipping this experiment in one summer would prove the thesis — that Ramp's own data flywheel is the unlock for multi-product adoption — and set up the system that makes it continuous.</p>
+    </div>
+
+    <div class="callout">
+      <p>"What is it worth to be the company that quite literally makes every company more profitable?" — Eric Glyman, CEO (via Not Boring, June 2024). The answer depends on whether every customer actually discovers the full platform. Right now, roughly half don't.</p>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  <div class="footer-name">Sidharth Sundaram</div>
+  <div class="footer-detail">
+    MS Engineering Management, Purdue '27 · 4 years PM @ EdTech<br>
+    <a class="footer-link" href="https://sidharthsundaram.com">sidharthsundaram.com</a> · <a class="footer-link" href="https://linkedin.com/in/sidharthsundaram">LinkedIn</a> · sundar84@purdue.edu
+  </div>
+</div>
+
+<script>
+  function switchTab(index) {
+    // Update tab buttons
+    document.querySelectorAll('.tab').forEach((tab, i) => {
+      tab.classList.toggle('active', i === index);
+    });
+    // Update tab content
+    document.querySelectorAll('.tab-content').forEach((content, i) => {
+      content.classList.toggle('active', i === index);
+    });
+    // Scroll to top of content
+    window.scrollTo({ top: document.querySelector('.tabs-container').offsetTop - 80, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
